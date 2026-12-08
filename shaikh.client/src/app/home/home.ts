@@ -73,7 +73,7 @@ export class HomeComponent implements OnInit {
     { key: 'microsoft', name: 'Microsoft', emoji: ['❤️', '💖', '💕', '💗'] },
     { key: 'xbox', name: 'Xbox', emoji: ['🎮'] },
     { key: 'ibm', name: 'IBM', emoji: ['📁'] },
-    { key: 'cox', name: 'Cox Enterprises', emoji: ['🍑'] },
+    { key: 'cox', name: 'Cox Enterprises', emoji: ['🚗', '🚙', '🏎️', '🚘'] },
   ];
 
   readonly particles = signal<Particle[]>([]);
