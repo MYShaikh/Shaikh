@@ -93,6 +93,40 @@
 
     <div class="divider" aria-hidden="true"></div>
 
+    <!-- Live Microsoft Learn badges and trophies. The whole card links to my Learn profile. -->
+    <section class="info-card" aria-labelledby="learn-heading">
+      <h2 id="learn-heading"><span class="title-accent" aria-hidden="true"></span>{{ i18n.t('home.learn') }}</h2>
+
+      <a class="learn-card" [href]="learnProfile" target="_blank" rel="noopener noreferrer"
+         [attr.aria-label]="learn() ? i18n.t('home.learnLabel', { t: trophyCount(learn()!.trophies), b: badgeCount(learn()!.badges) }) : i18n.t('home.learnLabelPlain')">
+
+        @if (learn(); as l) {
+          <div class="learn-counts" aria-hidden="true">
+            <span class="learn-count"><i class="fas fa-trophy"></i> {{ trophyCount(l.trophies) }}</span>
+            <span class="learn-count"><i class="fas fa-medal"></i> {{ badgeCount(l.badges) }}</span>
+          </div>
+
+          <ul class="learn-grid" aria-hidden="true">
+            @for (a of l.items; track a.url) {
+              <li class="learn-item" [class.trophy]="a.kind === 'trophy'" [title]="a.title">
+                <img [src]="a.imageUrl" alt="" loading="lazy" width="64" height="64">
+                <span class="learn-kind">{{ i18n.t(a.kind === 'trophy' ? 'home.learnKindTrophy' : 'home.learnKindBadge') }}</span>
+                <span class="learn-title">{{ a.title }}</span>
+              </li>
+            }
+          </ul>
+        } @else if (learnFailed()) {
+          <p class="gh-message">{{ i18n.t('home.learnFallback') }}</p>
+        } @else {
+          <p class="gh-message">{{ i18n.t('home.learnLoading') }}</p>
+        }
+
+        <span class="gh-link learn-link" aria-hidden="true"><i class="fab fa-microsoft"></i> Microsoft Learn <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
     <section class="info-card" aria-labelledby="dream-heading">
       <h2 id="dream-heading"><span class="title-accent" aria-hidden="true"></span>{{ i18n.t('home.dream') }}</h2>
 

@@ -16,6 +16,21 @@ interface Contributions {
   weeks: ContributionDay[][];
 }
 
+interface LearnAchievement {
+  title: string;
+  kind: 'badge' | 'trophy';
+  imageUrl: string;
+  url: string;
+  grantedOn: string;
+}
+
+interface LearnAchievements {
+  profile: string;
+  badges: number;
+  trophies: number;
+  items: LearnAchievement[];  // trophies first, then newest first
+}
+
 interface DreamCompany {
   key: string;
   name: string;
@@ -41,6 +56,7 @@ interface Particle {
 export class HomeComponent implements OnInit {
   readonly i18n = inject(LanguageService);
   readonly githubProfile = 'https://github.com/MYShaikh';
+  readonly learnProfile = 'https://learn.microsoft.com/en-us/users/mohammadyusufishaikh-5295/';
 
   // Strongest suits. The hover text is in i18n/strings.ts under home.tip.<key>.
   readonly suits = [
@@ -124,6 +140,23 @@ export class HomeComponent implements OnInit {
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((data: Contributions) => this.contributions.set(data))
       .catch(() => this.contributionsFailed.set(true));
+
+    fetch('/api/learn/achievements')
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data: LearnAchievements) => this.learn.set(data))
+      .catch(() => this.learnFailed.set(true));
+  }
+
+  // ---- Microsoft Learn badges and trophies, live from my Learn profile ----
+  readonly learn = signal<LearnAchievements | null>(null);
+  readonly learnFailed = signal(false);
+
+  trophyCount(n: number): string {
+    return this.i18n.t(n === 1 ? 'home.learnTrophy1' : 'home.learnTrophyN', { n });
+  }
+
+  badgeCount(n: number): string {
+    return this.i18n.t(n === 1 ? 'home.learnBadge1' : 'home.learnBadgeN', { n });
   }
 
   dayTitle(day: ContributionDay): string {

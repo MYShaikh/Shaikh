@@ -532,6 +532,103 @@ main {
     color: #ffffff;
   }
 
+/* ===========================================
+   Microsoft Learn badges and trophies
+   =========================================== */
+.learn-card {
+  display: block;
+  padding: 16px 16px 12px;
+  background-color: #262626;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  color: #b0b0b0;
+  text-decoration: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+  .learn-card:hover {
+    border-color: #4CAF50;
+    box-shadow: 0 10px 22px rgba(76, 175, 80, 0.18);
+  }
+
+.learn-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+  .learn-count .fa-trophy { color: #ffb900; }
+  .learn-count .fa-medal { color: #00a4ef; }
+
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learn-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 8px;
+  background-color: #1e1e1e;
+  border: 1px solid #333333;
+  border-radius: 10px;
+  text-align: center;
+}
+
+  .learn-item.trophy {
+    border-color: rgba(255, 185, 0, 0.55);
+    background: linear-gradient(180deg, rgba(255, 185, 0, 0.08), #1e1e1e 60%);
+  }
+
+  .learn-item img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+.learn-kind {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #00a4ef;
+}
+
+  .learn-item.trophy .learn-kind { color: #ffb900; }
+
+.learn-title {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #c8c8c8;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+  .learn-link .fa-microsoft {
+    font-size: 1.05rem;
+    color: #ffffff;
+  }
+
+@media (max-width: 560px) {
+  .learn-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 footer {
   text-align: center;
   margin-top: 28px;
